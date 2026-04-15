@@ -223,7 +223,7 @@ for patient_id in range(1, 501):
     selected_cancers = np.random.choice(range(1, 11), size=num_cancers, p=cancer_weights, replace=False)
 
     for type_id in selected_cancers:
-        possible_symptoms = CANCER_SYMPTOMS[type_id]
+        possible_symptoms = CANCER_SYMPTOMS[int(type_id)]
         num_symptoms = int(np.random.choice([2, 3, 4], p=[0.30, 0.45, 0.25]))
         selected_symptoms = np.random.choice(possible_symptoms, size=min(num_symptoms, len(possible_symptoms)), replace=False)
 
@@ -234,7 +234,7 @@ for patient_id in range(1, 501):
             severity = int(np.random.randint(3, 11))
             duration = round(float(np.random.uniform(0.5, 24.0)), 1)
             stage = str(np.random.choice(stages, p=stage_weights))
-            diagnoses_rows.append((diagnosis_id, patient_id, type_id, symptom_id, severity, duration, stage))
+            diagnoses_rows.append((diagnosis_id, patient_id, int(type_id), int(symptom_id), severity, duration, stage))
             diagnosis_id += 1
 
 cursor.executemany("INSERT INTO diagnoses VALUES (?,?,?,?,?,?,?)", diagnoses_rows)
